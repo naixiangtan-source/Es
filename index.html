@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Design | Interior Design Company Singapore</title>
+    <!-- 
+    ═══════════════════════════════════════════════════════════════
+    EDITABLE INTERIOR DESIGN WEBSITE
+    Based on: starryhomestead.com aesthetic
+    
+    HOW TO EDIT:
+    1. COLORS: Scroll to the CSS variables section below
+    2. TEXT: Search for "EDIT TEXT" comments in the HTML body
+    3. IMAGES: Replace the Unsplash URLs in the img src attributes
+    4. CONTACT: Update phone, email, address in the footer section
+    ═══════════════════════════════════════════════════════════════
+    -->
+    <style>
+        /* ════════════════════════════════════════════════════════
+           CSS CUSTOM PROPERTIES (VARIABLES) — EDIT THESE FOR EASY THEME CHANGES
+           ════════════════════════════════════════════════════════ */
+        :root {
+            /* Primary Colors */
+            --color-bg: #f5f0e6;              /* Main page background - warm cream */
+            --color-bg-alt: #ede8dd;           /* Alternate section background */
+            --color-dark: #1a1a1a;             /* Primary text / footer bg */
+            --color-white: #ffffff;
+            
+            /* Accent Color - olive/sage green */
+            --color-accent: #7a8b3a;           /* Main accent / buttons / badges */
+            --color-accent-light: #8fa04a;     /* Hover state */
+            --color-accent-dark: #6a7a30;       /* Active state */
+            
+            /* Text Colors */
+            --color-text: #2d2d2d;             /* Body text */
+            --color-text-light: #5a5a5a;       /* Secondary text */
+            --color-text-muted: #888888;        /* Captions, labels */
+            
+            /* Typography */
+            --font-heading: 'Georgia', 'Times New Roman', serif;  /* Elegant serif for headings */
+            --font-body: 'Helvetica Neue', Arial, sans-serif;     /* Clean sans-serif for body */
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 2rem;
+            --space-lg: 4rem;
+            --space-xl: 6rem;
+            
+            /* Layout */
+            --container-max: 1200px;
+            --nav-height: 70px;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-medium: 0.4s ease;
+        }
+
+        /* ════════════════════════════════════════════════════════
+           RESET & BASE STYLES
+           ════════════════════════════════════════════════════════ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ════════════════════════════════════════════════════════
+           UTILITY CLASSES
+           ════════════════════════════════════════════════════════ */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-padding {
+            padding: var(--space-xl) 0;
+        }
+
+        .section-padding-sm {
+            padding: var(--space-lg) 0;
+        }
+
+        /* ════════════════════════════════════════════════════════
+           ANIMATIONS
+           ════════════════════════════════════════════════════════ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* ════════════════════════════════════════════════════════
+           TOP ANNOUNCEMENT BAR
+           ════════════════════════════════════════════════════════ */
+        .announcement-bar {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            padding: var(--space-xs) 0;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .announcement-bar a {
+            color: var(--color-accent-light);
+            text-decoration: underline;
+        }
+
+        /* Social icons in announcement bar */
+        .social-icons-inline {
+            display: inline-flex;
+            gap: var(--space-sm);
+            margin-left: var(--space-sm);
+        }
+
+        .social-icons-inline a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            transition: background var(--transition-fast);
+        }
+
+        .social-icons-inline a:hover {
+            background: var(--color-accent);
+        }
+
+        /* ════════════════════════════════════════════════════════
+           NAVIGATION
+           ════════════════════════════════════════════════════════ */
+        .navbar {
+            background-color: var(--color-bg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: var(--nav-height);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--color-dark);
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .nav-menu a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--color-text);
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-accent);
+            transition: width var(--transition-medium);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background-color: var(--color-accent);
+            color: var(--color-white) !important;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 0;
+            transition: background var(--transition-fast);
+        }
+
+        .nav-cta:hover {
+            background-color: var(--color-accent-dark);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--space-sm);
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--color-dark);
+            margin: 5px 0;
+            transition: var(--transition-fast);
+        }
+
+        /* ════════════════════════════════════════════════════════
+           HERO SECTION
+           ════════════════════════════════════════════════════════ */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: var(--color-white);
+            max-width: 800px;
+            padding: var(--space-md);
+        }
+
+        .hero-label {
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: var(--space-sm);
+            opacity: 0.8;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: var(--space-md);
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: var(--space-lg);
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--color-white);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* ════════════════════════════════════════════════════════
+           SECTION HEADINGS
+           ════════════════════════════════════════════════════════ */
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: var(--space-sm);
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 400;
+            line-height: 1.2;
+            color: var(--color-dark);
+            margin-bottom: var(--space-md);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--color-text-light);
+            max-width: 700px;
+            margin: 0 auto var(--space-md);
+        }
+
+        /* ════════════════════════════════════════════════════════
+           ABOUT SECTION
+           ════════════════════════════════════════════════════════ */
+        .about-section {
+            background-color: var(--color-bg);
+        }
+
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        .about-text p {
+            margin-bottom: var(--space-md);
+        }
+
+        /* ════════════════════════════════════════════════════════
+           SPLIT SECTION (Image + Text side by side)
+           ════════════════════════════════════════════════════════ */
+        .split-section {
+            background-color: var(--color-bg-alt);
+        }
+
+        .split-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-lg);
+            align-items: center;
+        }
+
+        .split-image {
+            overflow: hidden;
+        }
+
+        .split-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 500px;
+            transition: transform var(--transition-medium);
+        }
+
+        .split-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .split-content {
+            padding: var(--space-lg);
+        }
+
+        .feature-list {
+            margin-top: var(--space-md);
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+
+        .feature-icon {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .feature-text h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-text p {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        /* ════════════════════════════════════════════════════════
+           CTA SECTION
+           ════════════════════════════════════════════════════════ */
+        .cta-section {
+            background-color: var(--color-bg);
+            text-align: center;
+        }
+
+        .cta-section .section-title {
+            max-width: 600px;
+            margin: 0 auto var(--space-md);
+        }
+
+        .cta-section p {
+            max-width: 700px;
+            margin: 0 auto var(--space-md);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* ════════════════════════════════════════════════════════
+           PORTFOLIO / PROJECTS SECTION
+           ════════════════════════════════════════════════════════ */
+        .portfolio-section {
+            background-color: var(--color-bg-alt);
+        }
+
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(0,0,0,0.15);
+            padding: 0.5rem 1.2rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-family: var(--font-body);
+            color: var(--color-text);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--color-accent);
+            border-color: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background-color: var(--color-white);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .project-card-img {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        .project-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-medium);
+        }
+
+        .project-card:hover .project-card-img img {
+            transform: scale(1.05);
+        }
+
+        .project-card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity var(--transition-medium);
+            display: flex;
+            align-items: flex-end;
+            padding: var(--space-md);
+        }
+
+        .project-card:hover .project-card-overlay {
+            opacity: 1;
+        }
+
+        .project-card-overlay span {
+            color: var(--color-white);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .project-card-info {
+            padding: var(--space-md);
+        }
+
+        .project-card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+
+        .project-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--color-dark);
+        }
+
+        /* ════════════════════════════════════════════════════════
+           VALUES SECTION
+           ════════════════════════════════════════════════════════ */
+        .values-section {
+            background-color: var(--color-bg);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .value-card {
+            text-align: center;
+            padding: var(--space-md);
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto var(--space-md);
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .value-card h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .value-card p {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        /* ════════════════════════════════════════════════════════
+           TESTIMONIALS SECTION
+           ════════════════════════════════════════════════════════ */
+        .testimonials-section {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-section::before {
+            content: '"';
+            position: absolute;
+            top: -50px;
+            left: var(--space-lg);
+            font-family: var(--font-heading);
+            font-size: 20rem;
+            line-height: 1;
+            opacity: 0.08;
+            color: var(--color-white);
+        }
+
+        .testimonials-section .section-title {
+            color: var(--color-white);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .testimonial-item {
+            display: none;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .testimonial-item.active {
+            display: block;
+        }
+
+        .testimonial-quote {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin-bottom: var(--space-md);
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+
+        .testimonial-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: background var(--transition-fast);
+            border: none;
+        }
+
+        .testimonial-dot.active {
+            background: var(--color-white);
+        }
+
+        /* ════════════════════════════════════════════════════════
+           INSTAGRAM FEED SECTION
+           ════════════════════════════════════════════════════════ */
+        .instagram-section {
+            background-color: var(--color-bg);
+        }
+
+        .instagram-header {
+            text-align: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+        }
+
+        .instagram-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .instagram-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-medium);
+        }
+
+        .instagram-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .instagram-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .instagram-item:hover .instagram-overlay {
+            opacity: 1;
+        }
+
+        .instagram-overlay svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--color-white);
+        }
+
+        /* ════════════════════════════════════════════════════════
+           FOOTER
+           ════════════════════════════════════════════════════════ */
+        .footer {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            padding: var(--space-xl) 0 var(--space-md);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.7);
+            margin-top: var(--space-sm);
+        }
+
+        .footer-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: var(--space-md);
+            color: var(--color-white);
+            font-weight: 600;
+        }
+
+        .footer-links a {
+            display: block;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: var(--space-xs);
+            transition: color var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-accent-light);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: var(--space-sm);
+        }
+
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            color: var(--color-white);
+            transition: background var(--transition-fast);
+        }
+
+        .footer-social a:hover {
+            background: var(--color-accent);
+        }
+
+        .showroom-info {
+            margin-bottom: var(--space-md);
+        }
+
+        .showroom-info strong {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+            color: var(--color-accent-light);
+        }
+
+        .showroom-info p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+
+        .showroom-info a {
+            color: var(--color-accent-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: var(--space-md);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .footer-bottom a {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* ════════════════════════════════════════════════════════
+           BUTTONS
+           ════════════════════════════════════════════════════════ */
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 2px solid var(--color-accent);
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-family: var(--font-body);
+        }
+
+        .btn:hover {
+            background-color: var(--color-accent-dark);
+            border-color: var(--color-accent-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-accent);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        .btn-white {
+            border-color: var(--color-white);
+            background-color: var(--color-white);
+            color: var(--color-dark);
+        }
+
+        .btn-white:hover {
+            background-color: transparent;
+            color: var(--color-white);
+        }
+
+        /* ════════════════════════════════════════════════════════
+           RESPONSIVE STYLES
+           ════════════════════════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .instagram-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --space-xl: 4rem;
+                --space-lg: 2rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                width: 100%;
+                background: var(--color-bg);
+                flex-direction: column;
+                padding: var(--space-md);
+                gap: var(--space-md);
+                transform: translateY(-150%);
+                transition: transform var(--transition-medium);
+                box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu.open {
+                transform: translateY(0);
+            }
+
+            .split-row {
+                grid-template-columns: 1fr;
+            }
+
+            .split-image img {
+                min-height: 300px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-md);
+            }
+
+            .instagram-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ════════════════════════════════════════════════════════
+           BACK TO TOP BUTTON
+           ════════════════════════════════════════════════════════ */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background: var(--color-accent);
+            color: var(--color-white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-fast);
+            z-index: 999;
+            font-size: 1.2rem;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--color-accent-dark);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ════════════════════════════════════════════════════════════════
+     ANNOUNCEMENT BAR
+     EDIT TEXT: Change the social message below
+     ════════════════════════════════════════════════════════════════ -->
+<div class="announcement-bar">
+    <div class="container">
+        Follow our social media for the latest updates! 
+        <a href="#instagram">@stellar.design</a>
+        <span class="social-icons-inline">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">i</a>
+            <a href="#" aria-label="WhatsApp">w</a>
+        </span>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     NAVIGATION
+     EDIT: Change menu items, logo text, and CTA button
+     ════════════════════════════════════════════════════════════════ -->
+<nav class="navbar">
+    <div class="container navbar-inner">
+        <!-- EDIT LOGO TEXT -->
+        <a href="#" class="logo">Stellar<span>.</span>Design</a>
+        
+        <button class="menu-toggle" onclick="document.querySelector('.nav-menu').classList.toggle('open')">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <div class="nav-menu">
+            <!-- EDIT NAVIGATION LINKS -->
+            <a href="#about">About</a>
+            <a href="#portfolio">Work</a>
+            <a href="#values">Philosophy</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#contact">Contact</a>
+            <!-- EDIT CTA BUTTON -->
+            <a href="#contact" class="nav-cta">Get A Free Quote</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════════════
+     HERO SECTION
+     EDIT: Background image URL, headline text, tagline
+     ════════════════════════════════════════════════════════════════ -->
+<section class="hero">
+    <div class="hero-bg">
+        <!-- EDIT: Replace with your own hero image -->
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop" 
+             alt="Interior Design Singapore">
+    </div>
+    <div class="hero-content">
+        <!-- EDIT: Hero label text -->
+        <p class="hero-label">Trusted Interior Design Company</p>
+        <!-- EDIT: Main headline -->
+        <h1>
+            Interior Design<br>
+            Company Singapore,<br>
+            Creative Interior<br>
+            Design Services
+        </h1>
+        <!-- EDIT: Tagline -->
+        <p class="hero-tagline">Exquisite Craftsmanship. Award-Winning Designs.</p>
+    </div>
+    <div class="scroll-indicator">
+        Scroll
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     ABOUT SECTION
+     EDIT: All paragraph text below
+     ════════════════════════════════════════════════════════════════ -->
+<section class="about-section section-padding" id="about">
+    <div class="container">
+        <p class="section-label">About Us</p>
+        <h2 class="section-title text-center">
+            Crafting Inspirational Spaces in Singapore with Creative Interior Design
+        </h2>
+        <div class="about-text">
+            <!-- EDIT: About paragraph 1 -->
+            <p>
+                At Stellar Design, we don't just provide creative interior design services; we craft experiences. 
+                Recognised as a leading interior design firm in Singapore, we excel in transforming environments 
+                into bespoke sanctuaries of aesthetic elegance and functional finesse. Specialising in 
+                <a href="#" style="color: var(--color-accent); text-decoration: underline;">commercial</a> 
+                and <a href="#" style="color: var(--color-accent); text-decoration: underline;">residential interior design</a>, 
+                our commitment to excellence is evident in every brush stroke, in every meticulously chosen material. 
+                Our experienced team of designers harmonises style with serenity, creating spaces that resonate 
+                with the essence of meaningful living and working.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     TRUST / AWARDS SECTION (Split Layout)
+     EDIT: Image, heading, feature list items
+     ════════════════════════════════════════════════════════════════ -->
+<section class="split-section section-padding-sm">
+    <div class="split-row">
+        <!-- EDIT: Left side image -->
+        <div class="split-image">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1000&auto=format&fit=crop" 
+                 alt="Interior Design Portfolio">
+        </div>
+        <!-- EDIT: Right side content -->
+        <div class="split-content">
+            <p class="section-label">Our Reputation</p>
+            <h2 class="section-title">Singapore's Trusted Firm for Interior Design Services</h2>
+            <p style="margin-bottom: var(--space-md); color: var(--color-text-light);">
+                Celebrating a decade of ID distinction, Stellar Design stands as a beacon of excellence 
+                in interior design services in Singapore. Our journey reflects our unwavering commitment 
+                to transparency and quality.
+            </p>
+            
+            <div class="feature-list">
+                <!-- EDIT: Feature 1 -->
+                <div class="feature-item">
+                    <div class="feature-icon">&#9733;</div>
+                    <div class="feature-text">
+                        <h4>Outstanding Portfolio</h4>
+                        <p>Discover a panorama of design excellence in our diverse portfolio, where aesthetics, functionality, and comfort coalesce.</p>
+                    </div>
+                </div>
+                <!-- EDIT: Feature 2 -->
+                <div class="feature-item">
+                    <div class="feature-icon">&#9733;</div>
+                    <div class="feature-text">
+                        <h4>Award-Winning Interior Design Firm</h4>
+                        <p>Our accolades bear testimony to our dedication to delivering captivating and efficient design solutions.</p>
+                    </div>
+                </div>
+                <!-- EDIT: Feature 3 -->
+                <div class="feature-item">
+                    <div class="feature-icon">&#9733;</div>
+                    <div class="feature-text">
+                        <h4>Highly-Qualified Interior Designers</h4>
+                        <p>Our team, brimming with creative flair, is poised to exceed your expectations with stunning, bespoke designs.</p>
+                    </div>
+                </div>
+                <!-- EDIT: Feature 4 -->
+                <div class="feature-item">
+                    <div class="feature-icon">&#9733;</div>
+                    <div class="feature-text">
+                        <h4>Exceptional Customer Service</h4>
+                        <p>Our commitment to excellence extends beyond design; it's reflected in every interaction, every satisfied client.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     CTA / STATEMENT SECTION
+     EDIT: Heading and paragraph text
+     ════════════════════════════════════════════════════════════════ -->
+<section class="cta-section section-padding">
+    <div class="container text-center">
+        <p class="section-label">Our Promise</p>
+        <h2 class="section-title">Make a Style Statement with Stellar Design</h2>
+        <p>
+            Embark on a creative interior design journey with Stellar Design, a leading interior design 
+            service firm in Singapore. Our company's designers, adept in tailoring designs to individual 
+            narratives, ensure each project is as unique as our clients.
+        </p>
+        <p style="margin-bottom: var(--space-md);">
+            Let us help you make a statement with our award-winning interior design services. 
+            At Stellar Design, we'll help transform your vision into a living reality.
+        </p>
+        <a href="#contact" class="btn">Get Started Today</a>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     PORTFOLIO / LATEST WORKS SECTION
+     EDIT: Project cards - images, titles, tags
+     ════════════════════════════════════════════════════════════════ -->
+<section class="portfolio-section section-padding" id="portfolio">
+    <div class="container">
+        <p class="section-label">Portfolio</p>
+        <h2 class="section-title text-center">Award-Winning Creative Interior Design Services in Singapore</h2>
+        <p class="section-subtitle text-center">
+            Realise your vision with our award-winning team. Our creative interior designers in Singapore 
+            are dedicated to delivering unparalleled craftsmanship and a fresh perspective.
+        </p>
+        
+        <!-- Filter Buttons -->
+        <div class="portfolio-filters">
+            <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+            <button class="filter-btn" onclick="filterProjects('bto', this)">BTO</button>
+            <button class="filter-btn" onclick="filterProjects('condo', this)">Condo</button>
+            <button class="filter-btn" onclick="filterProjects('landed', this)">Landed</button>
+            <button class="filter-btn" onclick="filterProjects('commercial', this)">Commercial</button>
+        </div>
+        
+        <!-- Project Grid -->
+        <div class="portfolio-grid" id="portfolio-grid">
+            
+            <!-- EDIT PROJECT 1 -->
+            <div class="project-card" data-category="condo">
+                <div class="project-card-img">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop" 
+                         alt="The Metropolitan Condo">
+                    <div class="project-card-overlay">
+                        <span>View Project</span>
+                    </div>
+                </div>
+                <div class="project-card-info">
+                    <div class="project-card-tags">
+                        <span class="project-tag">Modern</span>
+                        <span class="project-tag">Contemporary</span>
+                    </div>
+                    <span class="project-tag" style="display: inline-block; margin-bottom: 0.3rem;">Condo</span>
+                    <h3>The Metropolitan</h3>
+                </div>
+            </div>
+            
+            <!-- EDIT PROJECT 2 -->
+            <div class="project-card" data-category="landed">
+                <div class="project-card-img">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop" 
+                         alt="Jurong West Landed House">
+                    <div class="project-card-overlay">
+                        <span>View Project</span>
+                    </div>
+                </div>
+                <div class="project-card-info">
+                    <div class="project-card-tags">
+                        <span class="project-tag">Modern</span>
+                        <span class="project-tag">Farmhouse</span>
+                    </div>
+                    <span class="project-tag" style="display: inline-block; margin-bottom: 0.3rem;">Landed</span>
+                    <h3>Jurong West St 42</h3>
+                </div>
+            </div>
+            
+            <!-- EDIT PROJECT 3 -->
+            <div class="project-card" data-category="bto">
+                <div class="project-card-img">
+                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=800&auto=format&fit=crop" 
+                         alt="Toa Payoh Ridge BTO">
+                    <div class="project-card-overlay">
+                        <span>View Project</span>
+                    </div>
+                </div>
+                <div class="project-card-info">
+                    <div class="project-card-tags">
+                        <span class="project-tag">Modern</span>
+                        <span class="project-tag">Contemporary</span>
+                    </div>
+                    <span class="project-tag" style="display: inline-block; margin-bottom: 0.3rem;">BTO</span>
+                    <h3>Toa Payoh Ridge</h3>
+                </div>
+            </div>
+            
+            <!-- EDIT PROJECT 4 -->
+            <div class="project-card" data-category="commercial">
+                <div class="project-card-img">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop" 
+                         alt="Office Interior Design">
+                    <div class="project-card-overlay">
+                        <span>View Project</span>
+                    </div>
+                </div>
+                <div class="project-card-info">
+                    <div class="project-card-tags">
+                        <span class="project-tag">Modern</span>
+                        <span class="project-tag">Minimalist</span>
+                    </div>
+                    <span class="project-tag" style="display: inline-block; margin-bottom: 0.3rem;">Commercial</span>
+                    <h3>Orchard Office Suite</h3>
+                </div>
+            </div>
+            
+            <!-- EDIT PROJECT 5 -->
+            <div class="project-card" data-category="condo">
+                <div class="project-card-img">
+                    <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?q=80&w=800&auto=format&fit=crop" 
+                         alt="Marina Bay Condo">
+                    <div class="project-card-overlay">
+                        <span>View Project</span>
+                    </div>
+                </div>
+                <div class="project-card-info">
+                    <div class="project-card-tags">
+                        <span class="project-tag">Luxury</span>
+                        <span class="project-tag">Modern</span>
+                    </div>
+                    <span class="project-tag" style="display: inline-block; margin-bottom: 0.3rem;">Condo</span>
+                    <h3>Marina Bay Residence</h3>
+                </div>
+            </div>
+            
+            <!-- EDIT PROJECT 6 -->
+            <div class="project-card" data-category="bto">
+                <div class="project-card-img">
+                    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=800&auto=format&fit=crop" 
+                         alt="Punggol BTO">
+                    <div class="project-card-overlay">
+                        <span>View Project</span>
+                    </div>
+                </div>
+                <div class="project-card-info">
+                    <div class="project-card-tags">
+                        <span class="project-tag">Scandinavian</span>
+                        <span class="project-tag">Muji</span>
+                    </div>
+                    <span class="project-tag" style="display: inline-block; margin-bottom: 0.3rem;">BTO</span>
+                    <h3>Punggol Point Cove</h3>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div style="text-align: center; margin-top: var(--space-lg);">
+            <a href="#" class="btn btn-outline">View All Projects</a>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     VALUES / PHILOSOPHY SECTION
+     EDIT: Heading, value cards content
+     ════════════════════════════════════════════════════════════════ -->
+<section class="values-section section-padding" id="values">
+    <div class="container">
+        <p class="section-label">Our Values</p>
+        <h2 class="section-title text-center">
+            Client-Centric Service: The Heart of Our Interior Design Philosophy
+        </h2>
+        <p class="section-subtitle text-center">
+            We believe in providing exceptional customer service – with our clients at the core of everything we do
+        </p>
+        
+        <div class="values-grid">
+            <!-- EDIT VALUE 1 -->
+            <div class="value-card">
+                <div class="value-icon">&#9829;</div>
+                <h4>Care</h4>
+                <p>We believe in treating everyone with tender loving care, whether they are our team members or valued clients.</p>
+            </div>
+            <!-- EDIT VALUE 2 -->
+            <div class="value-card">
+                <div class="value-icon">&#10003;</div>
+                <h4>Accountability</h4>
+                <p>Transparency and responsibility are the cornerstones of every project we undertake.</p>
+            </div>
+            <!-- EDIT VALUE 3 -->
+            <div class="value-card">
+                <div class="value-icon">&#9851;</div>
+                <h4>Resilience</h4>
+                <p>Our team excels in overcoming challenges, swiftly adapting to ensure project success.</p>
+            </div>
+            <!-- EDIT VALUE 4 -->
+            <div class="value-card">
+                <div class="value-icon">&#9825;</div>
+                <h4>Empathy</h4>
+                <p>Understanding and sharing the perspectives of our clients is integral to our approach.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     TESTIMONIALS SECTION
+     EDIT: All testimonial quotes and author names
+     ════════════════════════════════════════════════════════════════ -->
+<section class="testimonials-section section-padding" id="testimonials">
+    <div class="container">
+        <h2 class="section-title text-center">Testimonials</h2>
+        
+        <div class="testimonial-slider">
+            <!-- EDIT TESTIMONIAL 1 -->
+            <div class="testimonial-item active">
+                <p class="testimonial-quote">
+                    "Throughout the whole renovation, the team was quick in responding to our queries. 
+                    They showed professionalism in providing good ideas, managing the work flows, as well 
+                    as good time management. Overall, we are very satisfied with their works."
+                </p>
+                <p class="testimonial-author">— Kang Ming Cheng</p>
+            </div>
+            
+            <!-- EDIT TESTIMONIAL 2 -->
+            <div class="testimonial-item">
+                <p class="testimonial-quote">
+                    "The designer is professional and understands what we want for our place. 
+                    Renovation is nicely done and the attention to detail is remarkable. 
+                    Highly recommended for anyone looking for quality interior design."
+                </p>
+                <p class="testimonial-author">— Sam Chan</p>
+            </div>
+            
+            <!-- EDIT TESTIMONIAL 3 -->
+            <div class="testimonial-item">
+                <p class="testimonial-quote">
+                    "The team was a tremendous help throughout our home renovation journey. 
+                    They provided subject matter expertise and advised us on the most feasible 
+                    and cost-efficient options. We appreciated their down-to-earth approach."
+                </p>
+                <p class="testimonial-author">— Kian Wai Foong</p>
+            </div>
+            
+            <!-- EDIT TESTIMONIAL 4 -->
+            <div class="testimonial-item">
+                <p class="testimonial-quote">
+                    "Our renovation experience was smooth. The team was helpful and responsive 
+                    in communication. Despite our busy schedules, they proactively kept us 
+                    updated on the progress. It was a hassle-free and pleasant journey."
+                </p>
+                <p class="testimonial-author">— Nurwidayu Zainal</p>
+            </div>
+        </div>
+        
+        <!-- Navigation Dots -->
+        <div class="testimonial-nav">
+            <button class="testimonial-dot active" onclick="showTestimonial(0)"></button>
+            <button class="testimonial-dot" onclick="showTestimonial(1)"></button>
+            <button class="testimonial-dot" onclick="showTestimonial(2)"></button>
+            <button class="testimonial-dot" onclick="showTestimonial(3)"></button>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     INSTAGRAM FEED SECTION
+     EDIT: Instagram images and handle
+     ════════════════════════════════════════════════════════════════ -->
+<section class="instagram-section section-padding" id="instagram">
+    <div class="container instagram-header">
+        <p class="section-label">Social</p>
+        <h2 class="section-title">
+            Shine with us. Follow now <a href="#" style="color: var(--color-accent); text-decoration: underline;">@stellar.design</a>
+        </h2>
+    </div>
+    
+    <div class="instagram-grid">
+        <!-- EDIT: Replace with your own Instagram images -->
+        <div class="instagram-item">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=400&auto=format&fit=crop" alt="Interior 1">
+            <div class="instagram-overlay">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </div>
+        </div>
+        <div class="instagram-item">
+            <img src="https://images.unsplash.com/photo-1616137466211-f939a420be84?q=80&w=400&auto=format&fit=crop" alt="Interior 2">
+            <div class="instagram-overlay">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </div>
+        </div>
+        <div class="instagram-item">
+            <img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?q=80&w=400&auto=format&fit=crop" alt="Interior 3">
+            <div class="instagram-overlay">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </div>
+        </div>
+        <div class="instagram-item">
+            <img src="https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?q=80&w=400&auto=format&fit=crop" alt="Interior 4">
+            <div class="instagram-overlay">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </div>
+        </div>
+        <div class="instagram-item">
+            <img src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?q=80&w=400&auto=format&fit=crop" alt="Interior 5">
+            <div class="instagram-overlay">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </div>
+        </div>
+        <div class="instagram-item">
+            <img src="https://images.unsplash.com/photo-1618219740975-d40978bb7378?q=80&w=400&auto=format&fit=crop" alt="Interior 6">
+            <div class="instagram-overlay">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </div>
+        </div>
+        <div class="instagram-item">
+            <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=400&auto=format&fit=crop" alt="Interior 7">
+            <div class="instagram-overlay">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </div>
+        </div>
+        <div class="instagram-item">
+            <img src="https://images.unsplash.com/photo-1600585153490-76fb20a32601?q=80&w=400&auto=format&fit=crop" alt="Interior 8">
+            <div class="instagram-overlay">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════
+     FOOTER
+     EDIT: All contact info, addresses, social links
+     ════════════════════════════════════════════════════════════════ -->
+<footer class="footer" id="contact">
+    <div class="container">
+        <div class="footer-grid">
+            <!-- Brand Column -->
+            <div class="footer-brand">
+                <a href="#" class="logo" style="color: var(--color-white);">Stellar<span style="color: var(--color-accent);">.</span>Design</a>
+                <p>
+                    We improve people's lives at Stellar Design. Our experienced home and commercial 
+                    interior designers create interior spaces that are not only beautiful and stylistic 
+                    but also harmonious sanctuaries for meaningful living or working lifestyles.
+                </p>
+            </div>
+            
+            <!-- Site Links -->
+            <div class="footer-links">
+                <h6 class="footer-title">Site</h6>
+                <a href="#about">About Us</a>
+                <a href="#portfolio">Our Work</a>
+                <a href="#values">Our Philosophy</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#">Careers</a>
+            </div>
+            
+            <!-- Customer Service -->
+            <div class="footer-links">
+                <h6 class="footer-title">Customer Service</h6>
+                <a href="#contact">Contact Us</a>
+                <a href="#">Get A Free Quotation</a>
+                <div class="footer-social">
+                    <!-- EDIT: Social media links -->
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Instagram">i</a>
+                    <a href="#" aria-label="WhatsApp">w</a>
+                    <a href="#" aria-label="TikTok">t</a>
+                    <a href="#" aria-label="YouTube">y</a>
+                </div>
+            </div>
+            
+            <!-- Showroom Locations -->
+            <div>
+                <h6 class="footer-title">Our Locations</h6>
+                
+                <!-- EDIT: Showroom 1 -->
+                <div class="showroom-info">
+                    <strong>East Showroom</strong>
+                    <p>
+                        140 Paya Lebar Road<br>
+                        #01-01, AZ@Paya Lebar<br>
+                        Singapore 409015<br>
+                        <a href="tel:+6567026866">(65) 6702 6866</a>
+                    </p>
+                </div>
+                
+                <!-- EDIT: Showroom 2 -->
+                <div class="showroom-info">
+                    <strong>Central Showroom</strong>
+                    <p>
+                        511 Balestier Road<br>
+                        Singapore 329849<br>
+                        <a href="tel:+6562646866">(65) 6264 6866</a>
+                    </p>
+                </div>
+                
+                <!-- EDIT: Headquarters -->
+                <div class="showroom-info">
+                    <strong>Headquarters</strong>
+                    <p>
+                        18 Boon Lay Way<br>
+                        #01-101, Tradehub 21<br>
+                        Singapore 609966<br>
+                        <a href="tel:+6567786866">(65) 6778 6866</a><br>
+                        <a href="mailto:hello@stellardesign.com">hello@stellardesign.com</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>
+                Copyright &copy; <span id="year"></span> Stellar Design Pte Ltd. All Rights Reserved. | 
+                <a href="#">Privacy Policy</a>
+            </p>
+        </div>
+    </div>
+</footer>
+
+<!-- Back to Top Button -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to top">
+    &#8593;
+</button>
+
+<!-- ════════════════════════════════════════════════════════════════
+     JAVASCRIPT
+     Portfolio filtering, testimonial slider, back-to-top
+     ════════════════════════════════════════════════════════════════ -->
+<script>
+    // Portfolio Filter
+    function filterProjects(category, btn) {
+        const cards = document.querySelectorAll('.project-card');
+        const buttons = document.querySelectorAll('.filter-btn');
+        
+        // Update active button
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        // Filter cards
+        cards.forEach(card => {
+            if (category === 'all' || card.dataset.category === category) {
+                card.style.display = 'block';
+                card.style.animation = 'fadeInUp 0.5s ease';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+    
+    // Testimonial Slider
+    let currentTestimonial = 0;
+    const testimonials = document.querySelectorAll('.testimonial-item');
+    const dots = document.querySelectorAll('.testimonial-dot');
+    
+    function showTestimonial(index) {
+        testimonials.forEach((t, i) => {
+            t.classList.toggle('active', i === index);
+        });
+        dots.forEach((d, i) => {
+            d.classList.toggle('active', i === index);
+        });
+        currentTestimonial = index;
+    }
+    
+    // Auto-rotate testimonials
+    setInterval(() => {
+        currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+        showTestimonial(currentTestimonial);
+    }, 6000);
+    
+    // Back to Top Button
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+    });
+    
+    // Update copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
